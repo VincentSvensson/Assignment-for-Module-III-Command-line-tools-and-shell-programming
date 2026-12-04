@@ -1,0 +1,6 @@
+Assignment for Module III: Command line tools and shell programming
+
+Q1:
+ls | grep -v -e "chapters_all.txt" -e "other_frontmatter.txt" -e "other_backmatter.txt"
+
+Q2:
