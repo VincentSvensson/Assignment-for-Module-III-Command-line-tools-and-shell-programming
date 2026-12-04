@@ -14,6 +14,23 @@ chapter09.txt
 chapter10.txt
 chapter11.txt
 chapter12.txt
+(Myb not the best since if we have to ignore more than these 3 files when listing or add more files later on it wouldn't be to practical)
+
+Better alternative: 
+bash-3.2$ ls | grep chapter[0-1]
+chapter01.txt
+chapter02.txt
+chapter03.txt
+chapter04.txt
+chapter05.txt
+chapter06.txt
+chapter07.txt
+chapter08.txt
+chapter09.txt
+chapter10.txt
+chapter11.txt
+chapter12.txt
+
 
 Q2:
 bash-3.2$ grep -c Dinah chapter*.txt
