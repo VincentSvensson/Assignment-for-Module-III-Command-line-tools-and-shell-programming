@@ -51,6 +51,129 @@ chapter10.txt:30
 chapter11.txt:16
 chapter12.txt:23
 
-Q4: Q4.sh
+Q4: 
+nano Q4.sh 
+bash-3.2$ #!/bin/bash
+bash-3.2$ chmod +x Q4.sh
+ ./Q4.sh
 
-Q5:
+Q5: 
+nano Q5.py
+bash-3.2$ chmod +x Q5.py
+./Q4.sh | python3 ./Q5.py
+
+Q6:
+bash-3.2$  tr ' ' '\n'< tokenized.txt  |sort| uniq -c|head -n 5 
+ 450 !
+  51 (
+  56 )
+  60 *
+2418 ,
+
+Q7: 
+-n for numerical sorting and -r reversed sorting. For example so you can get top 30 words sorted by frequency from largest to smallest.
+
+Q8:
+tr ' ' '\n'< tokenized.txt  |sort| uniq -c|head -n 5 |sed -E  "s/^ +//g"
+
+Q9:
+tr ' ' '\n'< tokenized.txt  |sort| uniq -c|sed -E  "s/^ +//g"| cut -d ' ' -f1 | sort  -rn | uniq -c | sort -r| head 
+1151 1
+ 400 2
+ 227 3
+ 149 4
+  93 5
+  59 7
+  59 6
+  49 8
+  35 10
+  34 9
+
+Q10:
+Bash-3.2$ paste one_token_per_line one_token_per_line_shifted | sort | uniq -c| sort -r | head -n 20 
+ 460 ,	and
+ 427 .	‘
+ 397 ,	’
+ 330 ’	said
+ 282 !	’
+ 241 ’	‘
+ 207 said	the
+ 199 ,	‘
+ 188 .	’
+ 169 ‘	i
+ 157 ?	’
+ 129 of	the
+ 115 said	alice
+ 108 ’	the
+  97 in	a
+  83 ,	i
+  82 and	the
+  79 it	was
+  78 in	the
+  78 alice	,
+
+Q11:
+bash-3.2$ tr ' ' '\n'< tokenized.txt > one_token_per_line
+bash-3.2$ tail -n+2 one_token_per_line> one_token_per_line_shifted
+bash-3.2$ tail -n+3  one_token_per_line> one_token_per_line_shifted_again 
+bash-3.2$ paste one_token_per_line one_token_per_line_shifted one_token_per_line_shifted_again | sort | uniq -c| sort -r | head -n20
+ 216 ,	’	said
+ 203 ’	said	the
+ 115 ’	said	alice
+ 110 .	’	‘
+  69 .	‘	i
+  65 !	’	said
+  59 ,	’	the
+  54 *	*	*
+  53 the	mock	turtle
+  50 alice	.	‘
+  48 !	’	‘
+  47 ’	‘	i
+  44 ?	’	‘
+  42 ?	’	said
+  42 ,	and	the
+  39 said	alice	,
+  35 ,	and	she
+  33 said	alice	.
+  32 ,	you	know
+  31 ,	’	she
+
+
+Q12:
+bash-3.2$ paste one_token_per_line one_token_per_line_shifted one_token_per_line_shifted_again|grep -v -e "[[:punct:]]" | sort | uniq -c| sort -r | head -n20
+  53 the	mock	turtle
+  30 the	march	hare
+  29 said	the	king
+  21 the	white	rabbit
+  20 said	the	hatter
+  19 said	to	herself
+  19 said	the	mock
+  18 said	the	caterpillar
+  17 she	went	on
+  17 she	said	to
+  17 said	the	gryphon
+  17 as	she	could
+  15 said	the	duchess
+  15 one	of	the
+  14 said	the	cat
+  12 said	the	queen
+  12 minute	or	two
+  11 there	was	a
+  11 said	to	the
+  11 out	of	the
+
+Q13:
+bash-3.2$ paste one_token_per_line one_token_per_line_shifted one_token_per_line_shifted_again|grep -v -e "[[:punct:]]" | sort | uniq -c| sort -r | head -n10
+  53 the	mock	turtle
+  30 the	march	hare
+  29 said	the	king
+  21 the	white	rabbit
+  20 said	the	hatter
+  19 said	to	herself
+  19 said	the	mock
+  18 said	the	caterpillar
+  17 she	went	on
+  17 she	said	to
+
+Q14: did not have time to finish unfortunately 
+
